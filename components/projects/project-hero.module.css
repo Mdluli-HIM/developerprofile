@@ -1,0 +1,54 @@
+.hero {
+  padding-top: calc(var(--header-height) + 4rem);
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr 0.5fr;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: start;
+  padding-bottom: 2.5rem;
+}
+
+.synopsis {
+  max-width: 30rem;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.metrics {
+  display: grid;
+  gap: 1rem;
+}
+
+.linkWrap {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.coverWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #f3f3f3;
+}
+
+.cover {
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .metaGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .linkWrap {
+    justify-content: flex-start;
+  }
+
+  .coverWrap {
+    aspect-ratio: 5 / 6;
+  }
+}

@@ -1,0 +1,235 @@
+.page {
+    padding-top: clamp(2rem, 4vw, 4rem);
+    padding-bottom: clamp(5rem, 8vw, 8rem);
+  }
+  
+  .shell {
+    min-height: calc(100svh - 10rem);
+    display: grid;
+    align-items: center;
+  }
+  
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(18rem, 0.95fr);
+    min-height: min(44rem, 78svh);
+    border: 1px solid var(--soft);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.04);
+  }
+  
+  .content {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    padding: clamp(1.5rem, 2.4vw, 2.2rem);
+  }
+  
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.1rem;
+  }
+  
+  .kicker,
+  .meta,
+  .infoLabel,
+  .footerLabel {
+    font-size: 0.66rem;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  
+  .kicker {
+    color: var(--foreground);
+  }
+  
+  .meta,
+  .infoLabel,
+  .footerLabel {
+    color: var(--muted);
+  }
+  
+  .headingWrap {
+    padding: clamp(1.6rem, 3vw, 2.8rem) 0 clamp(1.25rem, 2vw, 1.75rem);
+    border-top: 1px solid var(--soft);
+  }
+  
+  .title {
+    margin: 0;
+    font-size: clamp(3.6rem, 8vw, 7.2rem);
+    line-height: 0.88;
+    letter-spacing: -0.07em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  
+  .body {
+    display: grid;
+    grid-template-columns: minmax(15rem, 20rem) 1fr;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+    padding-top: 1rem;
+  }
+  
+  .intro p {
+    margin: 0;
+    max-width: 18rem;
+    font-size: clamp(1.1rem, 1.4vw, 1.45rem);
+    line-height: 1.35;
+    color: var(--foreground);
+  }
+  
+  .infoGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem 2rem;
+  }
+  
+  .infoBlock {
+    display: grid;
+    gap: 0.7rem;
+  }
+  
+  .infoValue {
+    display: grid;
+    gap: 0.35rem;
+  }
+  
+  .infoValue span,
+  .inlineLink,
+  .socials a {
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--foreground);
+    text-decoration: none;
+  }
+  
+  .inlineLink {
+    width: fit-content;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.25s ease, opacity 0.25s ease;
+  }
+  
+  .inlineLink:hover {
+    border-color: currentColor;
+  }
+  
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+  }
+  
+  .socials a {
+    position: relative;
+    width: fit-content;
+    transition: opacity 0.25s ease;
+  }
+  
+  .socials a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.1rem;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.28s ease;
+  }
+  
+  .socials a:hover::after {
+    transform: scaleX(1);
+  }
+  
+  .footerNote {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 0.55rem;
+    padding-top: 1.5rem;
+    margin-top: 0.8rem;
+    border-top: 1px solid var(--soft);
+  }
+  
+  .footerNote p {
+    margin: 0;
+    max-width: 34rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  
+  .media {
+    position: relative;
+    border-left: 1px solid var(--soft);
+    min-height: 100%;
+    background: #efefef;
+  }
+  
+  .mediaImage {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.02)),
+      url("/images/contact/contact-space.jpg");
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(100%);
+  }
+  
+  @media (max-width: 1100px) {
+    .body {
+      grid-template-columns: 1fr;
+    }
+  
+    .intro p {
+      max-width: 32rem;
+    }
+  }
+  
+  @media (max-width: 900px) {
+    .panel {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+  
+    .media {
+      min-height: 22rem;
+      border-left: 0;
+      border-top: 1px solid var(--soft);
+    }
+  
+    .infoGrid {
+      grid-template-columns: 1fr;
+    }
+  
+    .topbar {
+      align-items: start;
+      flex-direction: column;
+    }
+  }
+
+  .panel,
+.topbar,
+.title,
+.intro,
+.infoBlock,
+.footerNote,
+.media,
+.mediaImage {
+  will-change: transform, opacity;
+}
+
+.headingWrap {
+  overflow: hidden;
+  position: relative;
+}
+
+.media {
+  overflow: hidden;
+}
